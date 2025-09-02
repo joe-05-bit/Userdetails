@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Details</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body>
+<div class="flex justify-center items-center min-h-scree"></div>
+   <div  id="result" class="grid grid-cols-3 gap-6 p-6 ">
+   </div>
+</div>
+   <script> 
+    debugger;
+    //1. creating request object
+    const reqobj= new XMLHttpRequest()
+    //2.connect
+    reqobj.open('GET','https://dummyjson.com/users')
+    //send
+    reqobj.send()
+    console.log(reqobj)
+    reqobj.onreadystatechange=()=>{
+    console.log("Inside onready")    
+    if(reqobj.readyState===4 && reqobj.status===200)
+    {
+       console.log(reqobj.responseText)
+       const User= JSON.parse(reqobj.responseText);
+       console.log(User)
+       displayArray(User)
+    }
+     }
+    function displayArray(User)
+    {
+    const result=document.getElementById('result')
+      User.users.forEach(touser => {
+           result.innerHTML+=`
+           <div class="user-card shadow-xl/30 p-5 bg-red-50 hover:-translate-y-1 hover:scale-110 ">
+           <h2 class="text-red-500 font-bold ">${touser.firstName}${touser.lastName}<h2>
+           <p> ${touser.id}</p>
+           <p> ${touser.email}</p>
+           <p> ${touser.phone}</p>
+           <p> ${touser.address.address}</p>
+           </div>`
+      });
+
+    }
+</script>
+
+</body>
+</html>
